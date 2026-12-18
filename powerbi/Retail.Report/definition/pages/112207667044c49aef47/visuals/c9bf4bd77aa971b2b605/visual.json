@@ -1,0 +1,94 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "c9bf4bd77aa971b2b605",
+  "position": {
+    "x": 959.1971006412043,
+    "y": 793.9572639761229,
+    "z": 4,
+    "height": 286.1470342248971,
+    "width": 961.2122206005346,
+    "tabOrder": 4
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "analytics vw_customer_reviews"
+                    }
+                  },
+                  "Property": "review_date"
+                }
+              },
+              "queryRef": "analytics vw_customer_reviews.review_date",
+              "nativeQueryRef": "review_date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "analytics vw_customer_reviews"
+                    }
+                  },
+                  "Property": "customer_state"
+                }
+              },
+              "queryRef": "analytics vw_customer_reviews.customer_state",
+              "nativeQueryRef": "customer_state"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "analytics vw_customer_reviews"
+                    }
+                  },
+                  "Property": "review_score"
+                }
+              },
+              "queryRef": "analytics vw_customer_reviews.review_score",
+              "nativeQueryRef": "review_score"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "analytics vw_customer_reviews"
+                    }
+                  },
+                  "Property": "sentiment"
+                }
+              },
+              "queryRef": "analytics vw_customer_reviews.sentiment",
+              "nativeQueryRef": "sentiment"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "analytics vw_customer_reviews"
+                    }
+                  },
+                  "Property": "review_comment_message"
+                }
+              },
+              "queryRef": "analytics vw_customer_reviews.review_comment_message",
+              "nativeQueryRef": "review_comment_message"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
