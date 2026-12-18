@@ -1,3 +1,0 @@
-CREATE SCHEMA analytics;
-CREATE SCHEMA dw;
-CREATE SCHEMA staging;
