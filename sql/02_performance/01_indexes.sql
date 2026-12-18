@@ -1,0 +1,15 @@
+CREATE INDEX ON warehouse_build.fact_order_items(customer_key);
+CREATE INDEX ON warehouse_build.fact_order_items(product_key);
+CREATE INDEX ON warehouse_build.fact_order_items(seller_key);
+CREATE INDEX ON warehouse_build.fact_order_items(order_date_key);
+CREATE INDEX ON warehouse_build.fact_payments(customer_key);
+CREATE INDEX ON warehouse_build.fact_payments(order_date_key);
+CREATE INDEX ON warehouse_build.fact_reviews(customer_key);
+CREATE INDEX ON warehouse_build.fact_reviews(review_date_key);
+ANALYZE warehouse_build.dim_customers;
+ANALYZE warehouse_build.dim_products;
+ANALYZE warehouse_build.dim_sellers;
+ANALYZE warehouse_build.dim_date;
+ANALYZE warehouse_build.fact_order_items;
+ANALYZE warehouse_build.fact_payments;
+ANALYZE warehouse_build.fact_reviews;
