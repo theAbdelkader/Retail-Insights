@@ -1,1 +1,7 @@
-
+seller_id,seller_zip_code_prefix,seller_city,seller_state
+s_001,1300,campinas,sp
+s_002,01300,Campinas,SP
+s_003,80000,curitiba,PR
+s_004,20000,Rio de Janeiro,RJ
+s_005,,Belo Horizonte,mg
+s_006,90000,porto alegre,rs
