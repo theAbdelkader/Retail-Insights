@@ -1,0 +1,435 @@
+{
+  "name": "Retail",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "analytics vw_customer_reviews",
+        "columns": [
+          {
+            "name": "fact_review_key",
+            "sourceColumn": "fact_review_key",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "review_id",
+            "sourceColumn": "review_id",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "order_id",
+            "sourceColumn": "order_id",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "review_creation_date",
+            "sourceColumn": "review_creation_date",
+            "dataType": "dateTime",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "review_date",
+            "sourceColumn": "review_date",
+            "dataType": "dateTime",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "review_year",
+            "sourceColumn": "review_year",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "review_month_name",
+            "sourceColumn": "review_month_name",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "customer_id",
+            "sourceColumn": "customer_id",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "customer_city",
+            "sourceColumn": "customer_city",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "customer_state",
+            "sourceColumn": "customer_state",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "review_score",
+            "sourceColumn": "review_score",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "sentiment",
+            "sourceColumn": "sentiment",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "review_comment_title",
+            "sourceColumn": "review_comment_title",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "review_comment_message",
+            "sourceColumn": "review_comment_message",
+            "dataType": "string",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "analytics vw_customer_reviews",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = PostgreSQL.Database(\"localhost\", \"retail_insights\"),",
+                "    analytics_vw_customer_reviews = Source{[Schema=\"analytics\",Item=\"vw_customer_reviews\"]}[Data]",
+                "in",
+                "    analytics_vw_customer_reviews"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "analytics vw_payment_analysis",
+        "columns": [
+          {
+            "name": "fact_payment_key",
+            "sourceColumn": "fact_payment_key",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "order_id",
+            "sourceColumn": "order_id",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "payment_sequential",
+            "sourceColumn": "payment_sequential",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "payment_date",
+            "sourceColumn": "payment_date",
+            "dataType": "dateTime",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "payment_year",
+            "sourceColumn": "payment_year",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "payment_month_name",
+            "sourceColumn": "payment_month_name",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "customer_id",
+            "sourceColumn": "customer_id",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "customer_city",
+            "sourceColumn": "customer_city",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "customer_state",
+            "sourceColumn": "customer_state",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "payment_type",
+            "sourceColumn": "payment_type",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "payment_installments",
+            "sourceColumn": "payment_installments",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "payment_value",
+            "sourceColumn": "payment_value",
+            "dataType": "decimal",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "analytics vw_payment_analysis",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = PostgreSQL.Database(\"localhost\", \"retail_insights\"),",
+                "    analytics_vw_payment_analysis = Source{[Schema=\"analytics\",Item=\"vw_payment_analysis\"]}[Data]",
+                "in",
+                "    analytics_vw_payment_analysis"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "analytics vw_sales_performance",
+        "columns": [
+          {
+            "name": "order_id",
+            "sourceColumn": "order_id",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "order_item_id",
+            "sourceColumn": "order_item_id",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "order_purchase_timestamp",
+            "sourceColumn": "order_purchase_timestamp",
+            "dataType": "dateTime",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "order_date",
+            "sourceColumn": "order_date",
+            "dataType": "dateTime",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "order_year",
+            "sourceColumn": "order_year",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "order_quarter",
+            "sourceColumn": "order_quarter",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "order_month",
+            "sourceColumn": "order_month",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "order_month_name",
+            "sourceColumn": "order_month_name",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "order_day_name",
+            "sourceColumn": "order_day_name",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_weekend",
+            "sourceColumn": "is_weekend",
+            "dataType": "boolean",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "customer_id",
+            "sourceColumn": "customer_id",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "customer_unique_id",
+            "sourceColumn": "customer_unique_id",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "customer_city",
+            "sourceColumn": "customer_city",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "customer_state",
+            "sourceColumn": "customer_state",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "product_id",
+            "sourceColumn": "product_id",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "product_category_name",
+            "sourceColumn": "product_category_name",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "seller_id",
+            "sourceColumn": "seller_id",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "seller_city",
+            "sourceColumn": "seller_city",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "seller_state",
+            "sourceColumn": "seller_state",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "item_price",
+            "sourceColumn": "item_price",
+            "dataType": "decimal",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "shipping_cost",
+            "sourceColumn": "shipping_cost",
+            "dataType": "decimal",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "total_order_item_value",
+            "sourceColumn": "total_order_item_value",
+            "dataType": "decimal",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "analytics vw_sales_performance",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = PostgreSQL.Database(\"localhost\", \"retail_insights\"),",
+                "    analytics_vw_sales_performance = Source{[Schema=\"analytics\",Item=\"vw_sales_performance\"]}[Data]",
+                "in",
+                "    analytics_vw_sales_performance"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "_Measures",
+        "columns": [
+          {
+            "name": "Anchor",
+            "sourceColumn": "Anchor",
+            "dataType": "int64",
+            "isHidden": true
+          }
+        ],
+        "measures": [
+          {
+            "name": "Total Revenue",
+            "expression": "SUM('analytics vw_sales_performance'[total_order_item_value])",
+            "formatString": "\"R$\" #,##0.00"
+          },
+          {
+            "name": "Product Sales",
+            "expression": "SUM('analytics vw_sales_performance'[item_price])",
+            "formatString": "\"R$\" #,##0.00"
+          },
+          {
+            "name": "Total Shipping",
+            "expression": "SUM('analytics vw_sales_performance'[shipping_cost])",
+            "formatString": "\"R$\" #,##0.00"
+          },
+          {
+            "name": "Total Orders",
+            "expression": "DISTINCTCOUNT('analytics vw_sales_performance'[order_id])",
+            "formatString": "0"
+          },
+          {
+            "name": "Avg Order Value",
+            "expression": "DIVIDE([Total Revenue], [Total Orders], 0)",
+            "formatString": "\"R$\" #,##0.00"
+          },
+          {
+            "name": "Total Payments",
+            "expression": "SUM('analytics vw_payment_analysis'[payment_value])",
+            "formatString": "\"R$\" #,##0.00"
+          },
+          {
+            "name": "Avg Review Score",
+            "expression": "AVERAGE('analytics vw_customer_reviews'[review_score])",
+            "formatString": "0.00"
+          },
+          {
+            "name": "Positive Reviews %",
+            "expression": "DIVIDE(CALCULATE(COUNTROWS('analytics vw_customer_reviews'), 'analytics vw_customer_reviews'[sentiment] = \"Positive\"), CALCULATE(COUNTROWS('analytics vw_customer_reviews'), 'analytics vw_customer_reviews'[sentiment] <> \"Unknown\"), 0)",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Average Installments",
+            "expression": "AVERAGE('analytics vw_payment_analysis'[payment_installments])",
+            "formatString": "0.00"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "_Measures",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "#table(type table [Anchor=Int64.Type], {{1}})"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
