@@ -3,3 +3,9 @@
 *.pgdmp
 Thumbs.db
 
+.pbi/
+*.pbix.tmp
+.env
+*.local.json
+audit/
+.DS_Store
