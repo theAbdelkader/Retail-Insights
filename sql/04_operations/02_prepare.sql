@@ -1,0 +1,3 @@
+DROP SCHEMA IF EXISTS analytics_build CASCADE;
+DROP SCHEMA IF EXISTS warehouse_build CASCADE;
+DROP SCHEMA IF EXISTS cleaned_build CASCADE;
