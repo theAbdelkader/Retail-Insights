@@ -1,0 +1,363 @@
+<?xml version='1.0' encoding='utf-8'?>
+<pipeline>
+  <info>
+    <capture_transform_performance>N</capture_transform_performance>
+    <transform_performance_capturing_delay>1000</transform_performance_capturing_delay>
+    <transform_performance_capturing_size_limit>100</transform_performance_capturing_size_limit>
+    <pipeline_type>Normal</pipeline_type>
+    <pipeline_status>-1</pipeline_status>
+    <parameters />
+    <name>clean_sellers</name>
+    <name_sync_with_filename>Y</name_sync_with_filename>
+    <created_user>-</created_user>
+    <modified_user>-</modified_user>
+    <created_date>2026/12/07 21:09:29.913</created_date>
+    <modified_date>2026/12/07 21:09:29.913</modified_date>
+  </info>
+  <order>
+    <hop>
+      <from>Read sellers</from>
+      <to>Normalize and validate</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Normalize and validate</from>
+      <to>Valid record</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Valid record</from>
+      <to>Write sellers</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Valid record</from>
+      <to>Write exceptions</to>
+      <enabled>Y</enabled>
+    </hop>
+  </order>
+  <transform>
+    <type>CSVInput</type>
+    <name>Read sellers</name>
+    <filename>${PROJECT_HOME}/data/raw/sellers.csv</filename>
+    <include_filename>N</include_filename>
+    <rownum_field />
+    <header>Y</header>
+    <separator>,</separator>
+    <enclosure>"</enclosure>
+    <buffer_size>50000</buffer_size>
+    <lazy_conversion>N</lazy_conversion>
+    <add_filename_result>N</add_filename_result>
+    <parallel>N</parallel>
+    <encoding>UTF-8</encoding>
+    <newline_possible>N</newline_possible>
+    <schemaDefinition />
+    <ignoreFields>N</ignoreFields>
+    <fields>
+      <field>
+        <name>seller_id</name>
+        <length>-1</length>
+        <type>String</type>
+        <format />
+        <trim_type>none</trim_type>
+        <precision>-1</precision>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+      </field>
+      <field>
+        <name>seller_zip_code_prefix</name>
+        <length>-1</length>
+        <type>String</type>
+        <format />
+        <trim_type>none</trim_type>
+        <precision>-1</precision>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+      </field>
+      <field>
+        <name>seller_city</name>
+        <length>-1</length>
+        <type>String</type>
+        <format />
+        <trim_type>none</trim_type>
+        <precision>-1</precision>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+      </field>
+      <field>
+        <name>seller_state</name>
+        <length>-1</length>
+        <type>String</type>
+        <format />
+        <trim_type>none</trim_type>
+        <precision>-1</precision>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+      </field>
+    </fields>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>120</xloc>
+      <yloc>185</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>ScriptValueMod</type>
+    <name>Normalize and validate</name>
+    <jsScripts>
+      <jsScript>
+        <jsScript_type>0</jsScript_type>
+        <jsScript_name>Script 1</jsScript_name>
+        <jsScript_script>
+function val(x) {
+ var s=x==null?'':String(x).trim();
+ return /^(N\/A|NULL|)$/i.test(s)?null:s;
+}
+function money(x) {
+ var v=val(x);
+ if(!v)return null;
+ v=v.replace(/^R?\$\s*/,'');
+ if(/^\d{1,3}(,\d{3})+(\.\d{1,2})?$/.test(v))v=v.replace(/,/g,'');
+ else v=v.replace(',','.');
+ return /^\d+(\.\d{1,2})?$/.test(v)?Number(v):null;
+}
+function stamp(x) {
+ var s=val(x); if(!s)return null;
+ if(/^\d{10}$/.test(s)){
+  var z=new Date(Number(s)*1000);
+  s=[z.getUTCFullYear(),('0'+(z.getUTCMonth()+1)).slice(-2),('0'+z.getUTCDate()).slice(-2)].join('-')+' '+[z.getUTCHours(),z.getUTCMinutes(),z.getUTCSeconds()].join(':');
+ }
+ s=s.replace(/^(\d\d)\/(\d\d)\/(\d{4})/,'$3-$2-$1');
+ var m=/^(\d{4})-(\d\d)-(\d\d)(?:[ T](\d{1,2}):(\d{1,2})(?::(\d{1,2}))?Z?)?$/.exec(s);
+ if(!m||+m[1]&lt;2000||+m[1]&gt;2026)return null;
+ var d=new Date(+m[1],+m[2]-1,+m[3],+(m[4]||0),+(m[5]||0),+(m[6]||0));
+ if(d.getDate()!=+m[3]||d.getMonth()!=+m[2]-1)return null;
+ return d;
+}
+function town(x){return (val(x)||'Unknown').toLowerCase().replace(/são/g,'sao').replace(/(^| )\w/g,function(a){return a.toUpperCase();});}
+function zip5(x){return /^\d{1,5}$/.test(val(x))?('00000'+val(x)).slice(-5):null;}
+var reason=null;
+var v_seller_id=val(seller_id);
+var v_seller_zip_code_prefix=val(seller_zip_code_prefix);
+var v_seller_city=val(seller_city);
+var v_seller_state=val(seller_state);
+v_seller_city=town(seller_city); v_seller_state=(v_seller_state||'').toUpperCase(); v_seller_zip_code_prefix=zip5(seller_zip_code_prefix);
+var source_name='sellers';
+var record_id=v_seller_id;
+if(typeof keys==='undefined')var keys={};
+if(!record_id)reason='Missing identifier';
+else if(keys[record_id])reason='Duplicate identifier';
+if(!reason)keys[record_id]=true;
+</jsScript_script>
+      </jsScript>
+    </jsScripts>
+    <fields>
+      <field>
+        <name>v_seller_id</name>
+        <rename>v_seller_id</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>v_seller_zip_code_prefix</name>
+        <rename>v_seller_zip_code_prefix</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>v_seller_city</name>
+        <rename>v_seller_city</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>v_seller_state</name>
+        <rename>v_seller_state</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>reason</name>
+        <rename>reason</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>source_name</name>
+        <rename>source_name</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>record_id</name>
+        <rename>record_id</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+    </fields>
+    <optimizationLevel>9</optimizationLevel>
+    <languageVersion>ES6</languageVersion>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>355</xloc>
+      <yloc>185</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>FilterRows</type>
+    <name>Valid record</name>
+    <send_true_to>Write sellers</send_true_to>
+    <send_false_to>Write exceptions</send_false_to>
+    <compare>
+      <condition>
+        <negated>N</negated>
+        <leftvalue>reason</leftvalue>
+        <function>IS NULL</function>
+        <rightvalue />
+      </condition>
+    </compare>
+    <copies>1</copies>
+    <GUI>
+      <xloc>590</xloc>
+      <yloc>185</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <type>TableOutput</type>
+    <name>Write sellers</name>
+    <connection>Retail_PostgreSQL</connection>
+    <schema>cleaned_build</schema>
+    <table>sellers</table>
+    <commit>1000</commit>
+    <truncate>N</truncate>
+    <only_when_have_rows>N</only_when_have_rows>
+    <ignore_errors>N</ignore_errors>
+    <use_batch>Y</use_batch>
+    <partitioning_enabled>N</partitioning_enabled>
+    <partitioning_field />
+    <partitioning_daily>N</partitioning_daily>
+    <partitioning_monthly>Y</partitioning_monthly>
+    <tablename_in_field>N</tablename_in_field>
+    <tablename_field />
+    <tablename_in_table>Y</tablename_in_table>
+    <return_keys>N</return_keys>
+    <return_field />
+    <specify_fields>Y</specify_fields>
+    <auto_update_table_structure>N</auto_update_table_structure>
+    <always_drop_and_recreate>N</always_drop_and_recreate>
+    <add_columns>N</add_columns>
+    <drop_columns>N</drop_columns>
+    <change_column_types>N</change_column_types>
+    <fields>
+      <field>
+        <stream_name>v_seller_id</stream_name>
+        <column_name>seller_id</column_name>
+      </field>
+      <field>
+        <stream_name>v_seller_zip_code_prefix</stream_name>
+        <column_name>seller_zip_code_prefix</column_name>
+      </field>
+      <field>
+        <stream_name>v_seller_city</stream_name>
+        <column_name>seller_city</column_name>
+      </field>
+      <field>
+        <stream_name>v_seller_state</stream_name>
+        <column_name>seller_state</column_name>
+      </field>
+    </fields>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>825</xloc>
+      <yloc>185</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>TableOutput</type>
+    <name>Write exceptions</name>
+    <connection>Retail_PostgreSQL</connection>
+    <schema>cleaned_build</schema>
+    <table>exceptions</table>
+    <commit>1000</commit>
+    <truncate>N</truncate>
+    <only_when_have_rows>N</only_when_have_rows>
+    <ignore_errors>N</ignore_errors>
+    <use_batch>Y</use_batch>
+    <partitioning_enabled>N</partitioning_enabled>
+    <partitioning_field />
+    <partitioning_daily>N</partitioning_daily>
+    <partitioning_monthly>Y</partitioning_monthly>
+    <tablename_in_field>N</tablename_in_field>
+    <tablename_field />
+    <tablename_in_table>Y</tablename_in_table>
+    <return_keys>N</return_keys>
+    <return_field />
+    <specify_fields>Y</specify_fields>
+    <auto_update_table_structure>N</auto_update_table_structure>
+    <always_drop_and_recreate>N</always_drop_and_recreate>
+    <add_columns>N</add_columns>
+    <drop_columns>N</drop_columns>
+    <change_column_types>N</change_column_types>
+    <fields>
+      <field>
+        <stream_name>source_name</stream_name>
+        <column_name>source_name</column_name>
+      </field>
+      <field>
+        <stream_name>record_id</stream_name>
+        <column_name>record_id</column_name>
+      </field>
+      <field>
+        <stream_name>reason</stream_name>
+        <column_name>reason</column_name>
+      </field>
+    </fields>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>825</xloc>
+      <yloc>360</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+</pipeline>
