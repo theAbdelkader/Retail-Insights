@@ -1,0 +1,119 @@
+<?xml version='1.0' encoding='utf-8'?>
+<pipeline>
+  <info>
+    <capture_transform_performance>N</capture_transform_performance>
+    <transform_performance_capturing_delay>1000</transform_performance_capturing_delay>
+    <transform_performance_capturing_size_limit>100</transform_performance_capturing_size_limit>
+    <pipeline_type>Normal</pipeline_type>
+    <pipeline_status>-1</pipeline_status>
+    <parameters />
+    <name>load_fact_payments</name>
+    <name_sync_with_filename>Y</name_sync_with_filename>
+    <created_user>-</created_user>
+    <modified_user>-</modified_user>
+    <created_date>2026/12/07 21:09:29.913</created_date>
+    <modified_date>2026/12/07 21:09:29.913</modified_date>
+  </info>
+  <order>
+    <hop>
+      <from>Resolve fact_payments</from>
+      <to>Write fact_payments</to>
+      <enabled>Y</enabled>
+    </hop>
+  </order>
+  <transform>
+    <type>TableInput</type>
+    <name>Resolve fact_payments</name>
+    <sql>SELECT x.order_id,x.payment_sequential,coalesce(c.customer_key,-1) AS customer_key,
+ d.date_key AS order_date_key,x.payment_type,x.payment_installments,x.payment_value
+ FROM cleaned_build.order_payments x
+ JOIN cleaned_build.orders o USING(order_id)
+ JOIN warehouse_build.dim_date d ON d.full_date=o.order_purchase_timestamp::date
+ LEFT JOIN warehouse_build.dim_customers c ON c.customer_id=o.customer_id</sql>
+    <limit>0</limit>
+    <execute_each_row>N</execute_each_row>
+    <variables_active>N</variables_active>
+    <connection>Retail_PostgreSQL</connection>
+    <lookup />
+    <sql_from_file />
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>120</xloc>
+      <yloc>185</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>TableOutput</type>
+    <name>Write fact_payments</name>
+    <connection>Retail_PostgreSQL</connection>
+    <schema>warehouse_build</schema>
+    <table>fact_payments</table>
+    <commit>1000</commit>
+    <truncate>N</truncate>
+    <only_when_have_rows>N</only_when_have_rows>
+    <ignore_errors>N</ignore_errors>
+    <use_batch>Y</use_batch>
+    <partitioning_enabled>N</partitioning_enabled>
+    <partitioning_field />
+    <partitioning_daily>N</partitioning_daily>
+    <partitioning_monthly>Y</partitioning_monthly>
+    <tablename_in_field>N</tablename_in_field>
+    <tablename_field />
+    <tablename_in_table>Y</tablename_in_table>
+    <return_keys>N</return_keys>
+    <return_field />
+    <specify_fields>Y</specify_fields>
+    <auto_update_table_structure>N</auto_update_table_structure>
+    <always_drop_and_recreate>N</always_drop_and_recreate>
+    <add_columns>N</add_columns>
+    <drop_columns>N</drop_columns>
+    <change_column_types>N</change_column_types>
+    <fields>
+      <field>
+        <stream_name>order_id</stream_name>
+        <column_name>order_id</column_name>
+      </field>
+      <field>
+        <stream_name>payment_sequential</stream_name>
+        <column_name>payment_sequential</column_name>
+      </field>
+      <field>
+        <stream_name>customer_key</stream_name>
+        <column_name>customer_key</column_name>
+      </field>
+      <field>
+        <stream_name>order_date_key</stream_name>
+        <column_name>order_date_key</column_name>
+      </field>
+      <field>
+        <stream_name>payment_type</stream_name>
+        <column_name>payment_type</column_name>
+      </field>
+      <field>
+        <stream_name>payment_installments</stream_name>
+        <column_name>payment_installments</column_name>
+      </field>
+      <field>
+        <stream_name>payment_value</stream_name>
+        <column_name>payment_value</column_name>
+      </field>
+    </fields>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>355</xloc>
+      <yloc>185</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+</pipeline>
