@@ -1,0 +1,5 @@
+ latest_run | items | unique_items | payments | reviews | gross_brl | paid_brl | net_difference_brl | orders_to_review 
+------------+-------+--------------+----------+---------+-----------+----------+--------------------+------------------
+ published  |     7 |            7 |        7 |       3 |   3672.20 |  3680.20 |               8.00 |                2
+(1 row)
+

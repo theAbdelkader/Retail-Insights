@@ -1,0 +1,11 @@
+product_id,category_name,price_brl,weight_g,dimensions_cm
+p_101,cama_mesa_banho,"$ 150.00 ",1200,"30 x 20 x 10"
+p_102,eletronicos,1200.50,-500,"15x10x5"
+p_103,perfumaria,85.00,0.4kg,"10 x 10 x 10 cm"
+p_104,informatica_acessorios,FREE,800,"N/A"
+p_105,,350.00,1500,"50x40x30"
+p_106,beleza_saude, R$ 99,90 ,300,"12x8x5"
+p_107,ferramentas_jardim,-45.00,2000,"40x20x20"
+p_108,cama_mesa_banho & decoracao,220.00,1800,"35x25x15"
+p_102,eletronicos,1150.00,500,"15x10x5"
+p_109,esporte_lazer,"1,450.00",3500,"60x40x40"

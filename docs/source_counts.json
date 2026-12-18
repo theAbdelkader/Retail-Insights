@@ -1,0 +1,30 @@
+{
+  "order_items": {
+    "rows": 10,
+    "sha256": "948dfcea3933a92ae7154ab8e5da3a1096c0ec6f9edb512deaa677641157ab48"
+  },
+  "order_reviews": {
+    "rows": 6,
+    "sha256": "4313111193f5973db60a38b1c1a85fa843b0506723c6ded67a0af0444d00c5ec"
+  },
+  "products": {
+    "rows": 10,
+    "sha256": "bb63790de3211309b339ada6235b275bfa9070919104c1ba5479464bd920c553"
+  },
+  "customers": {
+    "rows": 11,
+    "sha256": "9796f0bc06e2197217c6cf6614fc2f00bed803866a0a9958bb891dcd673665a3"
+  },
+  "order_payments": {
+    "rows": 9,
+    "sha256": "60f7df75fb99886627e6cc3f4125d977f5f8fb7fac7e60d4c3eea92fd8233b44"
+  },
+  "orders": {
+    "rows": 10,
+    "sha256": "7be3c23e4f9cc66f704394ee3709fd80994c01f07f8871cae86bf5fc0eaa3594"
+  },
+  "sellers": {
+    "rows": 6,
+    "sha256": "8adc1501ce54f49a059626cd96339364c422c04a7a9cc2479e4b4c3835e5880c"
+  }
+}

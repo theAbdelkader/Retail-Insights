@@ -1,0 +1,51 @@
+layer,test,actual,expected,status,failures,warnings
+analytics,Excluded child rows,2,0,WARN,0,6
+analytics,Unbalanced orders,2,0,WARN,0,6
+cleaned,Rejected records,11,0,WARN,0,6
+cleaned,Unknown installments,2,0,WARN,0,6
+warehouse,Unknown customers in payments,1,0,WARN,0,6
+warehouse,Unknown products,1,0,WARN,0,6
+analytics,Excluded rows baseline,2,2,PASS,0,6
+analytics,Matched orders,4,4,PASS,0,6
+analytics,Net payment difference,8.00,8,PASS,0,6
+analytics,Order 1001 shortfall,-10.00,-10,PASS,0,6
+analytics,Order 1004 payment,18.00,18,PASS,0,6
+analytics,Orders with items,5,5,PASS,0,6
+analytics,Payment total,3680.20,3680.2,PASS,0,6
+analytics,Review score sum,10,10,PASS,0,6
+analytics,Sales total,3672.20,3672.2,PASS,0,6
+cleaned,Chronology,0,0,PASS,0,6
+cleaned,City normalization,2,2,PASS,0,6
+cleaned,Decimal comma,99.90,99.9,PASS,0,6
+cleaned,Freight repair,25.00,25,PASS,0,6
+cleaned,State format,0,0,PASS,0,6
+cleaned,Unit conversion,400,400,PASS,0,6
+cleaned,customers accepted,9,9,PASS,0,6
+cleaned,customers exceptions,2,2,PASS,0,6
+cleaned,order_items accepted,8,8,PASS,0,6
+cleaned,order_items exceptions,2,2,PASS,0,6
+cleaned,order_payments accepted,8,8,PASS,0,6
+cleaned,order_payments exceptions,1,1,PASS,0,6
+cleaned,order_reviews accepted,3,3,PASS,0,6
+cleaned,order_reviews exceptions,3,3,PASS,0,6
+cleaned,orders accepted,8,8,PASS,0,6
+cleaned,orders exceptions,2,2,PASS,0,6
+cleaned,products accepted,9,9,PASS,0,6
+cleaned,products exceptions,1,1,PASS,0,6
+cleaned,sellers accepted,6,6,PASS,0,6
+cleaned,sellers exceptions,0,0,PASS,0,6
+warehouse,Continuous calendar,0,0,PASS,0,6
+warehouse,Item grain,0,0,PASS,0,6
+warehouse,dim_customers rows,10,10,PASS,0,6
+warehouse,dim_customers symmetric difference,0,0,PASS,0,6
+warehouse,dim_date symmetric difference,0,0,PASS,0,6
+warehouse,dim_products rows,10,10,PASS,0,6
+warehouse,dim_products symmetric difference,0,0,PASS,0,6
+warehouse,dim_sellers rows,7,7,PASS,0,6
+warehouse,dim_sellers symmetric difference,0,0,PASS,0,6
+warehouse,fact_order_items rows,7,7,PASS,0,6
+warehouse,fact_order_items symmetric difference,0,0,PASS,0,6
+warehouse,fact_payments rows,7,7,PASS,0,6
+warehouse,fact_payments symmetric difference,0,0,PASS,0,6
+warehouse,fact_reviews rows,3,3,PASS,0,6
+warehouse,fact_reviews symmetric difference,0,0,PASS,0,6

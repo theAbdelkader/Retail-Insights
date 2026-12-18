@@ -1,0 +1,9 @@
+2026/12/18 07:05:26 - Analytics Gate - ERROR: analytics_build failed: Sales total, Order 1001 shortfall, Net payment difference
+2026/12/18 07:05:26 - 00_retail_etl - Starting action [03 Failed]
+2026/12/18 07:05:26 - 00_retail_etl - Finished action [03 Failed] (result=[true])
+ status |   sum   
+--------+---------
+ failed | 3672.20
+(1 row)
+
+3672.20

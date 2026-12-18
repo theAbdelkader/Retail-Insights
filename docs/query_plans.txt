@@ -1,0 +1,34 @@
+                                                         QUERY PLAN                                                          
+-----------------------------------------------------------------------------------------------------------------------------
+ HashAggregate  (cost=2.38..2.46 rows=7 width=35) (actual time=0.032..0.033 rows=4 loops=1)
+   Group Key: c.state
+   Batches: 1  Memory Usage: 24kB
+   Buffers: shared hit=2
+   ->  Hash Left Join  (cost=1.23..2.32 rows=7 width=13) (actual time=0.020..0.023 rows=7 loops=1)
+         Hash Cond: (f.customer_key = c.customer_key)
+         Buffers: shared hit=2
+         ->  Seq Scan on fact_order_items f  (cost=0.00..1.07 rows=7 width=26) (actual time=0.002..0.002 rows=7 loops=1)
+               Buffers: shared hit=1
+         ->  Hash  (cost=1.10..1.10 rows=10 width=7) (actual time=0.010..0.010 rows=10 loops=1)
+               Buckets: 1024  Batches: 1  Memory Usage: 9kB
+               Buffers: shared hit=1
+               ->  Seq Scan on dim_customers c  (cost=0.00..1.10 rows=10 width=7) (actual time=0.006..0.007 rows=10 loops=1)
+                     Buffers: shared hit=1
+ Planning:
+   Buffers: shared hit=412 read=1
+ Planning Time: 0.746 ms
+ Execution Time: 0.090 ms
+(18 rows)
+
+                                               QUERY PLAN                                               
+--------------------------------------------------------------------------------------------------------
+ Seq Scan on fact_payments  (cost=0.00..1.09 rows=2 width=44) (actual time=0.003..0.004 rows=2 loops=1)
+   Filter: (order_id = 'ord_1001'::text)
+   Rows Removed by Filter: 5
+   Buffers: shared hit=1
+ Planning:
+   Buffers: shared hit=79
+ Planning Time: 0.110 ms
+ Execution Time: 0.010 ms
+(8 rows)
+
